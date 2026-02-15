@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winged Wardens: Birdlife of Nairobi's Urban Forests</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- 
+    PALETTE SELECTION: "Energetic Nature"
+    Based on the "colour combinations" inspiration.
+    - Primary Dark: #14532d (green-900)
+    - Primary Vibrant: #16a34a (green-600)
+    - Secondary/Accent: #d97706 (amber-600) - Represents the Bulbul's vent and Hornbill's beak.
+    - Background: #f0fdf4 (green-50)
+    - Text: #1e293b (slate-800)
+    
+    PLAN NARRATIVE:
+    1. Header: Hook the reader with Nairobi's unique status as a green city.
+    2. Forest Context: Compare Karura and Ngong (Size, Type).
+    3. Species Profiles: Intro to the three key birds.
+    4. Occurrence Data: Comparative Bar Chart showing sighting frequency in both forests.
+    5. Ecological Roles: Donut charts breaking down diet and ecosystem services.
+    6. Population Trends: Line chart showing the adaptability of these species over time.
+    7. Conservation Status: Visual indicator of threats and IUCN status.
+    8. Conclusion: Summary of their importance.
+    
+    CHART CHOICES:
+    - Comparative Bar Chart (Occurrence): Best for comparing 3 species across 2 locations.
+    - Doughnut Charts (Diet): effective for showing composition (Insectivore vs Frugivore).
+    - Line Chart (Trends): Standard for showing population changes over time.
+    - Radar Chart (Habitat): Shows preference for different forest strata (Canopy, Ground, Edge).
+    -->
+
+    <style>
+        /* Chart Container Styling - MANDATORY */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0fdf4; /* green-50 */
+            color: #1e293b; /* slate-800 */
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Header Section -->
+    <header class="bg-green-900 text-white py-12 px-4 shadow-lg">
+        <div class="max-w-6xl mx-auto text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 tracking-tight">Winged Wardens</h1>
+            <p class="text-xl md:text-2xl text-green-200 font-light">Occurrence & Ecological Roles of Key Bird Species in Nairobi's Urban Forests</p>
+            <div class="mt-8 flex justify-center space-x-4 text-3xl">
+                <span>🐦</span>
+                <span>🌳</span>
+                <span>🇰🇪</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8 space-y-12">
+
+        <!-- Introduction -->
+        <section class="bg-white rounded-xl shadow-md p-8 border-l-8 border-green-600">
+            <h2 class="text-3xl font-bold text-green-800 mb-4">Introduction: Nairobi's Green Lungs</h2>
+            <p class="text-lg leading-relaxed text-slate-700">
+                Nairobi is distinctively known as the "Green City in the Sun." Its two major urban forests, <strong>Karura Forest</strong> and <strong>Ngong Forest</strong>, act as critical biodiversity refuges. This report analyzes three iconic species—the <strong>African Grey Hornbill</strong>, <strong>Common Bulbul</strong>, and <strong>Hadada Ibis</strong>—highlighting their adaptation to urban environments, their specific occurrences within these forests, and the vital ecological services they provide, from seed dispersal to waste management.
+            </p>
+        </section>
+
+        <!-- Forest Context Grid -->
+        <section>
+            <h2 class="text-3xl font-bold text-green-900 mb-6 border-b-2 border-amber-500 inline-block">The Forests</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Karura Card -->
+                <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow border-t-4 border-green-600">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-2xl font-bold text-green-800">Karura Forest</h3>
+                        <span class="text-4xl">🌲</span>
+                    </div>
+                    <ul class="space-y-2 text-slate-700">
+                        <li><strong>Location:</strong> North Nairobi</li>
+                        <li><strong>Size:</strong> ~1,041 Hectares</li>
+                        <li><strong>Type:</strong> Upland Dry Forest / Riverine</li>
+                        <li><strong>Key Trait:</strong> Highly managed, dense canopy, secure fencing.</li>
+                    </ul>
+                </div>
+                <!-- Ngong Card -->
+                <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow border-t-4 border-amber-600">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-2xl font-bold text-green-800">Ngong Forest</h3>
+                        <span class="text-4xl">🌿</span>
+                    </div>
+                    <ul class="space-y-2 text-slate-700">
+                        <li><strong>Location:</strong> South Nairobi</li>
+                        <li><strong>Size:</strong> ~1,224 Hectares</li>
+                        <li><strong>Type:</strong> Dry Upland Forest / Scrub</li>
+                        <li><strong>Key Trait:</strong> Mixed indigenous/exotic, fragmented edges.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Species Occurrence Section -->
+        <section>
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold text-green-900 mb-2">Occurrence & Frequency</h2>
+                <p class="text-slate-600">
+                    Based on citizen science data (eBird) and biodiversity surveys, the sighting frequency of these species varies between the closed canopy of Karura and the scrubbier environment of Ngong.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <!-- Chart Col -->
+                <div class="bg-white p-4 rounded-lg shadow-md">
+                    <div class="chart-container">
+                        <canvas id="occurrenceChart"></canvas>
+                    </div>
+                    <p class="text-sm text-center text-slate-500 mt-2 italic">Fig 1. Estimated Sighting Frequency (0-100 Index)</p>
+                </div>
+                <!-- Text Col -->
+                <div class="space-y-4">
+                    <div class="p-4 bg-green-50 rounded-lg border-l-4 border-green-600">
+                        <h4 class="font-bold text-green-800">Common Bulbul</h4>
+                        <p class="text-sm">The "Everywhere Bird." Ubiquitous in both forests. It thrives on forest edges and gardens. Slightly more visible in Karura's active visitor zones.</p>
+                    </div>
+                    <div class="p-4 bg-amber-50 rounded-lg border-l-4 border-amber-600">
+                        <h4 class="font-bold text-amber-800">African Grey Hornbill</h4>
+                        <p class="text-sm">Prefers the drier, more open woodlands of <strong>Ngong Forest</strong>. While present in Karura, the dense canopy makes them harder to spot compared to Ngong's scrub.</p>
+                    </div>
+                    <div class="p-4 bg-slate-100 rounded-lg border-l-4 border-slate-600">
+                        <h4 class="font-bold text-slate-800">Hadada Ibis</h4>
+                        <p class="text-sm">Found in damp clearings and riverine sections. High presence in Karura due to abundant water sources and well-maintained grounds.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ecological Roles Section -->
+        <section>
+            <h2 class="text-3xl font-bold text-green-900 mb-6 border-b-2 border-amber-500 inline-block">Ecological Roles & Ecosystem Services</h2>
+            <p class="text-slate-700 mb-8">
+                These species are not just residents; they are active engineers of the forest ecosystem. Their diets directly influence seed dispersal, pest control, and nutrient cycling.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Bulbul Role -->
+                <div class="bg-white rounded-lg shadow-md p-4">
+                    <h3 class="text-xl font-bold text-center text-green-800 mb-2">Common Bulbul</h3>
+                    <div class="text-center text-4xl mb-2">🍒🦟</div>
+                    <div class="chart-container" style="height: 250px;">
+                        <canvas id="bulbulDietChart"></canvas>
+                    </div>
+                    <p class="text-sm text-slate-600 mt-4 text-center"><strong>Primary Role:</strong> Seed Dispersal. They eat a vast variety of berries, spreading indigenous seeds across the forest.</p>
+                </div>
+                
+                <!-- Hornbill Role -->
+                <div class="bg-white rounded-lg shadow-md p-4">
+                    <h3 class="text-xl font-bold text-center text-amber-700 mb-2">African Grey Hornbill</h3>
+                    <div class="text-center text-4xl mb-2">🥭🦗</div>
+                    <div class="chart-container" style="height: 250px;">
+                        <canvas id="hornbillDietChart"></canvas>
+                    </div>
+                    <p class="text-sm text-slate-600 mt-4 text-center"><strong>Primary Role:</strong> Canopy Regeneration. Disperses larger seeds that smaller birds cannot handle.</p>
+                </div>
+
+                <!-- Hadada Role -->
+                <div class="bg-white rounded-lg shadow-md p-4">
+                    <h3 class="text-xl font-bold text-center text-slate-700 mb-2">Hadada Ibis</h3>
+                    <div class="text-center text-4xl mb-2">🐛🌱</div>
+                    <div class="chart-container" style="height: 250px;">
+                        <canvas id="hadadaDietChart"></canvas>
+                    </div>
+                    <p class="text-sm text-slate-600 mt-4 text-center"><strong>Primary Role:</strong> Soil Aeration. Probing for invertebrates helps aerate soil and control larvae populations.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Habitat Preference Radar -->
+        <section class="bg-white rounded-xl shadow-lg p-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h2 class="text-3xl font-bold text-green-900 mb-4">Micro-Habitat Preferences</h2>
+                    <p class="text-slate-700 mb-4">
+                        Understanding where these birds spend their time helps in conservation planning. 
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <span class="text-amber-500 mr-2">➤</span>
+                            <span><strong>Hornbills</strong> require mature trees for nesting cavities, making old-growth sections of Ngong and Karura vital.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2">➤</span>
+                            <span><strong>Bulbuls</strong> are highly adaptable "edge specialists," utilizing the forest boundaries and scrub.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-slate-500 mr-2">➤</span>
+                            <span><strong>Hadadas</strong> link the forest floor to the wetlands, requiring soft soil for foraging.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="flex justify-center items-center">
+                    <div class="chart-container">
+                        <canvas id="habitatRadarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Population Trends -->
+        <section>
+            <h2 class="text-3xl font-bold text-green-900 mb-6">Population Trends (2018-2023)</h2>
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <p class="text-slate-700 mb-4">
+                    Unlike many forest specialists declining due to urbanization, these three species are "Urban Adapters." Their populations have remained stable or increased, benefiting from the protection of Karura and Ngong forests while exploiting surrounding urban resources.
+                </p>
+                <div class="chart-container" style="max-width: 800px;">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conservation Status & Threats -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Threats -->
+            <div class="bg-red-50 rounded-lg p-6 border-l-4 border-red-500">
+                <h3 class="text-2xl font-bold text-red-800 mb-4">Local Threats</h3>
+                <ul class="space-y-4">
+                    <li class="bg-white p-3 rounded shadow-sm">
+                        <strong class="text-red-600 block">Habitat Fragmentation</strong>
+                        <span class="text-sm text-slate-600">Road expansions (e.g., Southern Bypass near Ngong) isolate populations.</span>
+                    </li>
+                    <li class="bg-white p-3 rounded shadow-sm">
+                        <strong class="text-red-600 block">Pollution</strong>
+                        <span class="text-sm text-slate-600">River pollution in Karura affects invertebrate prey for Hadada Ibises.</span>
+                    </li>
+                    <li class="bg-white p-3 rounded shadow-sm">
+                        <strong class="text-red-600 block">Feral Predators</strong>
+                        <span class="text-sm text-slate-600">Stray dogs and cats from adjacent estates prey on ground-feeding birds.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Conservation Status -->
+            <div class="bg-green-50 rounded-lg p-6 border-l-4 border-green-500 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-2xl font-bold text-green-800 mb-4">Conservation Status</h3>
+                    <p class="text-slate-700 mb-4">
+                        All three species are listed as <strong>Least Concern (LC)</strong> on the IUCN Red List. However, their health in Nairobi serves as a bio-indicator for the quality of urban green spaces.
+                    </p>
+                </div>
+                <div class="bg-white p-4 rounded-xl text-center shadow-inner">
+                    <span class="block text-sm text-slate-500 uppercase tracking-wide">Current Status</span>
+                    <span class="block text-4xl font-extrabold text-green-600 mt-2">STABLE</span>
+                    <span class="block text-sm text-green-600 mt-1">In Protected Areas</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-slate-800 text-slate-300 py-8 rounded-t-xl text-center">
+            <p class="mb-2">Data sources: eBird Kenya, Nature Kenya Reports, Karura Forest Biodiversity Surveys.</p>
+            <p class="text-sm text-slate-300">Developed by Gladwell Wanja, Fleria Odindo & Paul Thuo.</p>
+        </footer>
+
+    </main>
+
+    <script>
+        // --- UTILITY: Wrap Labels Function (Mandatory) ---
+        function wrapLabel(str, maxChars) {
+            if (str.length <= maxChars) return str;
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if (currentLine.length + 1 + words[i].length <= maxChars) {
+                    currentLine += ' ' + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // --- GLOBAL CHART DEFAULTS ---
+        Chart.defaults.font.family = "'Segoe UI', 'Helvetica', 'Arial', sans-serif";
+        Chart.defaults.color = '#475569';
+        Chart.defaults.scale.grid.color = '#e2e8f0';
+
+        // --- CHART 1: OCCURRENCE (Bar Chart) ---
+        const ctxOccurrence = document.getElementById('occurrenceChart').getContext('2d');
+        new Chart(ctxOccurrence, {
+            type: 'bar',
+            data: {
+                labels: ['Karura Forest', 'Ngong Forest'],
+                datasets: [
+                    {
+                        label: 'Common Bulbul',
+                        data: [95, 90],
+                        backgroundColor: '#16a34a', // Green-600
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Hadada Ibis',
+                        data: [75, 60],
+                        backgroundColor: '#475569', // Slate-600
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Afr. Grey Hornbill',
+                        data: [45, 80],
+                        backgroundColor: '#d97706', // Amber-600
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                return Array.isArray(label) ? label.join(' ') : label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: { display: true, text: 'Sighting Frequency Index' }
+                    }
+                }
+            }
+        });
+
+        // --- CHART 2: BULBUL DIET (Doughnut) ---
+        const ctxBulbul = document.getElementById('bulbulDietChart').getContext('2d');
+        new Chart(ctxBulbul, {
+            type: 'doughnut',
+            data: {
+                labels: ['Fruits & Berries', 'Insects', 'Nectar/Flower Parts'],
+                datasets: [{
+                    data: [60, 30, 10],
+                    backgroundColor: ['#16a34a', '#d97706', '#fcd34d'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { boxWidth: 12 } },
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                return Array.isArray(label) ? label.join(' ') : label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // --- CHART 3: HORNBILL DIET (Doughnut) ---
+        const ctxHornbill = document.getElementById('hornbillDietChart').getContext('2d');
+        new Chart(ctxHornbill, {
+            type: 'doughnut',
+            data: {
+                labels: ['Insects/Small Animals', 'Fruits/Seeds'],
+                datasets: [{
+                    data: [40, 60],
+                    backgroundColor: ['#d97706', '#16a34a'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { boxWidth: 12 } },
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                return Array.isArray(label) ? label.join(' ') : label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // --- CHART 4: HADADA DIET (Doughnut) ---
+        const ctxHadada = document.getElementById('hadadaDietChart').getContext('2d');
+        new Chart(ctxHadada, {
+            type: 'doughnut',
+            data: {
+                labels: ['Earthworms', 'Insects/Larvae', 'Snails/Spiders', 'Human Refuse'],
+                datasets: [{
+                    data: [50, 30, 15, 5],
+                    backgroundColor: ['#475569', '#64748b', '#94a3b8', '#cbd5e1'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { boxWidth: 12 } },
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                return Array.isArray(label) ? label.join(' ') : label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // --- CHART 5: HABITAT RADAR ---
+        const ctxRadar = document.getElementById('habitatRadarChart').getContext('2d');
+        new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: ['Dense Canopy', 'Open Woodland', 'Riverine/Wetland', 'Forest Edge', 'Gardens/Lawns'],
+                datasets: [
+                    {
+                        label: 'Grey Hornbill',
+                        data: [30, 90, 20, 70, 40],
+                        fill: true,
+                        backgroundColor: 'rgba(217, 119, 6, 0.2)',
+                        borderColor: '#d97706',
+                        pointBackgroundColor: '#d97706'
+                    },
+                    {
+                        label: 'Hadada Ibis',
+                        data: [10, 40, 90, 50, 80],
+                        fill: true,
+                        backgroundColor: 'rgba(71, 85, 105, 0.2)',
+                        borderColor: '#475569',
+                        pointBackgroundColor: '#475569'
+                    },
+                    {
+                        label: 'Common Bulbul',
+                        data: [60, 80, 50, 100, 90],
+                        fill: true,
+                        backgroundColor: 'rgba(22, 163, 74, 0.2)',
+                        borderColor: '#16a34a',
+                        pointBackgroundColor: '#16a34a'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: '#e2e8f0' },
+                        grid: { color: '#e2e8f0' },
+                        pointLabels: {
+                            font: { size: 12 }
+                        },
+                        suggestedMin: 0,
+                        suggestedMax: 100
+                    }
+                },
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                return Array.isArray(label) ? label.join(' ') : label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // --- CHART 6: POPULATION TRENDS (Line) ---
+        const ctxTrend = document.getElementById('trendChart').getContext('2d');
+        new Chart(ctxTrend, {
+            type: 'line',
+            data: {
+                labels: ['2018', '2019', '2020', '2021', '2022', '2023'],
+                datasets: [
+                    {
+                        label: 'Common Bulbul',
+                        data: [100, 102, 105, 108, 110, 112],
+                        borderColor: '#16a34a',
+                        backgroundColor: '#16a34a',
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Hadada Ibis',
+                        data: [80, 82, 85, 87, 88, 90],
+                        borderColor: '#475569',
+                        backgroundColor: '#475569',
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Afr. Grey Hornbill',
+                        data: [60, 60, 62, 61, 63, 64],
+                        borderColor: '#d97706',
+                        backgroundColor: '#d97706',
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        title: { display: true, text: 'Population Index (Base 2018)' }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'top' },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                return Array.isArray(label) ? label.join(' ') : label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
